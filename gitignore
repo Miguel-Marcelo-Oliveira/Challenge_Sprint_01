@@ -1,0 +1,23 @@
+# =============================================================================
+# .gitignore — lista de arquivos que o Git deve IGNORAR
+# Estes arquivos nunca serão enviados ao GitHub
+# =============================================================================
+
+# Variáveis de ambiente reais (contém chaves de API — NUNCA subir)
+.env
+
+# Pastas geradas automaticamente pelo Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Pastas de ambiente virtual
+venv/
+.venv/
+env/
+
+# Arquivos de configuração de IDEs
+.vscode/
+.idea/
+*.DS_Store
