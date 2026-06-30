@@ -102,7 +102,7 @@ def get_system_data() -> str:
         for nome, info in mock_data["estacoes"].items()
     )
     alertas_str = (
-        "\n".join(f"    ⚠️  {a}" for a in mock_data["alertas"])
+        "\n".join(f"{a}" for a in mock_data["alertas"])
         or "Nenhum alerta ativo"
     )
 
@@ -176,7 +176,7 @@ MODELO_DE_TESTE = [
         "id": 3,
         "categoria": "Alertas e Anomalias",
         "pergunta": "Tem algum problema nas estações agora?",
-        "resposta_esperada": "Sim. ⚠️ Estação 2 com alerta de sobretensão desde 14h10 — novas sessões bloqueadas via OCPP. Acione a equipe técnica GoodWe imediatamente.",
+        "resposta_esperada": "Sim. Estação 2 com alerta de sobretensão desde 14h10 — novas sessões bloqueadas via OCPP. Acione a equipe técnica GoodWe imediatamente.",
     },
     {
         "id": 4,
@@ -301,8 +301,8 @@ def iniciar_chat_interativo(cliente: Groq, modelo: str) -> None:
             resposta = chat(user_input, cliente, modelo)
             print(f"\nChargeGrid AI: {resposta}\n")
         except Exception as e:
-            print(f"\n⚠️  Erro ao contatar a API: {e}")
-            print("   Verifique sua GROQ_API_KEY no arquivo .env e tente novamente.\n")
+            print(f"\nErro ao contatar a API: {e}")
+            print("Verifique sua GROQ_API_KEY no arquivo .env e tente novamente.\n")
 
 
 # -----------------------------------------------------------------------------
